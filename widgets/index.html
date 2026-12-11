@@ -101,11 +101,11 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .prose ul{padding-left:20px}
 .upd{text-align:center;margin-left:auto;margin-right:auto}
 .upd .lead-in{font-size:18px}
-.upd .chips{margin-bottom:10px}
+.upd .chips{margin-bottom:0}
 .upd .chip{position:relative;user-select:none}
 .upd .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .upd .chip:has(input:focus-visible){outline:2px solid var(--grey);outline-offset:2px}
-.upd .warn{margin:8px 0 26px}
+.upd .warn{margin:24px 0}
 .warnbox{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--muted);text-align:left}
 .warnbox .ic{width:18px;height:18px;flex:none;color:#E3A008;display:block}
 .upd .lead-in b{font-weight:900;letter-spacing:.02em}
@@ -139,6 +139,17 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 header.top .ibtn.lupe{position:fixed;top:24px;right:40px;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .2s}
 body.scrolled header.top .ibtn.lupe{box-shadow:0 2px 14px rgba(31,45,61,.14)}
 @media(max-width:760px){header.top .ibtn.lupe{top:10px;right:10px}}
+</style><style>
+@media(max-width:760px){
+  .chips{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;max-width:420px;margin-left:auto;margin-right:auto}
+  .chips .chip{justify-content:center;padding:9px 8px!important;font-size:min(14px,3.6vw)!important;gap:6px!important;white-space:nowrap;min-width:0}
+  .chips .chip .ic{width:min(18px,4.6vw);height:min(18px,4.6vw);flex:none}
+  .chips .chip:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}
+  .hint{white-space:nowrap;font-size:min(12px,3.05vw)!important}
+  .hint .dot{margin:0 min(12px,2.2vw)!important}
+  footer .fin>span{white-space:nowrap;font-size:min(13px,3.2vw)}
+  .warnbox{white-space:nowrap;font-size:min(13px,3.25vw)!important}
+}
 </style></head><body class="ic-light">
 <header class="top"><nav class="links"><a class="wm home" href="../">B<i>i</i>BL.</a><a href="../subs/">Modifier mes abonnements</a><a href="../#apropos">Qui sommes-nous ?</a><a href="../widgets/">Intégration &lt;/&gt;</a><a class="ibtn lupe" href="../recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="wm" href="../">B<i>i</i>BL.</a><span style="width:44px"></span><a class="ibtn lupe" href="../recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="../">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="../subs/">Modifier mes abonnements</a><a href="../#apropos">Qui sommes-nous ?</a><a href="../widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div><section class="white sp"><div class="narrow prose">
 <h1 class="sph">Intégrez BiBL à votre site web</h1>
