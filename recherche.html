@@ -92,7 +92,402 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .v-b .field input{padding:12px 14px;font-size:15px} .v-b .field button{padding:0 18px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .sp{padding-top:40px} .sph{font-size:30px;font-weight:400;color:var(--ink);text-align:center;margin:0 0 36px} @media(max-width:760px){.sph{font-size:22px;margin-bottom:24px} .sp{padding-top:20px}}</style></head><body class="ic-light">
-<header class="top"><nav class="links"><a class="wm home" href="./">B<i>i</i>BL.</a><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="wm" href="./">B<i>i</i>BL.</a><span style="width:44px"></span></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="./">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div><section class="white sp" id="recherche"><h1 class="sph">Rechercher un article paru dans BiBL</h1><div class="bsw-wrap"><iframe class="bsw-frame" src="https://api.bibl.fr/embed/bibl_search_widget.html" title="Rechercher un article BiBL" style="width:100%; height:420px; border:0;"></iframe></div>
+<header class="top"><nav class="links"><a class="wm home" href="./">B<i>i</i>BL.</a><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="wm" href="./">B<i>i</i>BL.</a><span style="width:44px"></span></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="./">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div><section class="white sp" id="recherche"><h1 class="sph">Rechercher un article paru dans BiBL</h1><div id="bibl-search-widget">
+  <div class="bsw-card">
+    <div class="bsw-row bsw-row-top">
+      <div class="bsw-field">
+        <label for="bsw-specialty">Spécialité</label>
+        <select id="bsw-specialty">
+          <option value="" selected disabled>Choisir une spécialité…</option>
+          <option value="icu">Réanimation</option>
+          <option value="anesthesiology">Anesthésie</option>
+          <option value="cardiology">Cardiologie</option>
+          <option value="hematology">Hématologie</option>
+          <option value="emergency-medicine">Médecine d'urgence</option>
+        </select>
+      </div>
+
+      <div class="bsw-field bsw-field-grow">
+        <label for="bsw-query">Recherche</label>
+        <div class="bsw-input-wrap">
+          <input id="bsw-query" type="text" placeholder="Rechercher un article…" autocomplete="off">
+          <button id="bsw-clear" type="button" aria-label="Effacer" title="Effacer"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button>
+          <button id="bsw-search-btn" type="button" class="bsw-icon-search-btn" aria-label="Rechercher" title="Rechercher" disabled><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bsw-row bsw-scope-row">
+      <div class="bsw-scope-col">
+      <div class="bsw-scope-group">
+        <span class="bsw-scope-label">Rechercher dans</span>
+        <div class="bsw-scope" role="radiogroup" aria-label="Champ de recherche">
+          <button type="button" class="bsw-scope-btn is-active" data-scope="all">Tout</button>
+          <button type="button" class="bsw-scope-btn" data-scope="title">Titre</button>
+          <button type="button" class="bsw-scope-btn" data-scope="summary">Résumé (fr)</button>
+          <button type="button" class="bsw-scope-btn" data-scope="authors">Auteurs</button>
+        </div>
+      </div>
+
+      <label class="bsw-highlight-toggle bsw-deep-toggle" id="bsw-deep-label">
+        <input type="checkbox" id="bsw-deep"><span class="bsw-sw"></span>
+        <span>Inclure les abstracts en anglais (deep search)</span>
+      </label>
+      </div>
+
+      <label class="bsw-highlight-toggle bsw-top-toggle">
+        <input type="checkbox" id="bsw-highlighted"><span class="bsw-sw"></span>
+        <span class="bsw-top-txt"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M214,96A86,86,0,1,0,74,162.87V240a6,6,0,0,0,2.85,5.1A5.93,5.93,0,0,0,80,246a6,6,0,0,0,2.68-.63L128,222.71l45.33,22.66A6,6,0,0,0,182,240V162.87A85.87,85.87,0,0,0,214,96ZM54,96a74,74,0,1,1,74,74A74.09,74.09,0,0,1,54,96ZM170,230.29l-39.33-19.66a6,6,0,0,0-5.36,0L86,230.29V171a85.75,85.75,0,0,0,84,0ZM128,150A54,54,0,1,0,74,96,54.06,54.06,0,0,0,128,150Zm0-96A42,42,0,1,1,86,96,42,42,0,0,1,128,54Z"/></svg>Top articles (sélection BiBL)</span>
+      </label>
+    </div>
+
+    <div id="bsw-status" class="bsw-status"></div>
+    <div id="bsw-sort-row" class="bsw-sort-row" style="display:none;">
+      <span class="bsw-sort-label">Trier par</span>
+      <div class="bsw-sort" role="radiogroup" aria-label="Tri des résultats">
+        <button type="button" class="bsw-sort-btn is-active" data-sort="relevance">Pertinence</button>
+        <button type="button" class="bsw-sort-btn" data-sort="date">Date</button>
+      </div>
+    </div>
+    <div id="bsw-results" class="bsw-results"></div>
+  </div>
+</div>
+
+<style>
+  #bibl-search-widget, #bibl-search-widget * { box-sizing: border-box; text-align: left !important; }
+  #bibl-search-widget { font-family: 'Merriweather', Georgia, serif; width: 100%; max-width: 880px; margin: 0 auto; color: #1F2D3D; }
+  #bibl-search-widget .bsw-card { background: #fff; padding: 8px 0; }
+  #bibl-search-widget .bsw-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  #bibl-search-widget .bsw-row-top { margin-bottom: 22px; }
+  #bibl-search-widget .bsw-field { display: flex; flex-direction: column; gap: 8px; flex: 1 1 200px; }
+  #bibl-search-widget .bsw-field-grow { flex: 2 1 280px; }
+  #bibl-search-widget .bsw-field > label { font-size: 13px; font-weight: 700; color: #5A6B7D; padding-left: 18px; }
+  #bibl-search-widget select,
+  #bibl-search-widget input[type="text"] {
+    font-family: inherit; font-size: 16px; color: #1F2D3D; border: 1px solid #CDD6DC; border-radius: 40px;
+    padding: 13px 18px; background: #fff; outline: none; width: 100%; height: 52px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  #bibl-search-widget input[type="text"]::placeholder { color: #9AA3AD; }
+  #bibl-search-widget select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 42px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%235a6b7d' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 18px center; background-size: 14px;
+  }
+  #bibl-search-widget select:invalid, #bibl-search-widget select option[disabled] { color: #9AA3AD; }
+  #bibl-search-widget select:focus,
+  #bibl-search-widget input[type="text"]:focus { border-color: #9AA3AD; box-shadow: 0 2px 14px rgba(31,45,61,.08); }
+  #bibl-search-widget .bsw-input-wrap { position: relative; display: flex; align-items: center; }
+  #bibl-search-widget .bsw-input-wrap input { padding-right: 96px; }
+  #bibl-search-widget .bsw-icon-search-btn {
+    position: absolute; right: 5px; top: 5px; bottom: 5px; display: flex; align-items: center; justify-content: center;
+    width: 42px; border: none; background: #DFEBF5; color: #1F2D3D; cursor: pointer; border-radius: 40px; padding: 0; transition: .15s;
+  }
+  #bibl-search-widget .bsw-icon-search-btn:hover { background: #1F2D3D; color: #fff; }
+  #bibl-search-widget .bsw-icon-search-btn:disabled { background: #F4F6F8; color: #CDD6DC; cursor: default; }
+  #bibl-search-widget .bsw-icon-search-btn svg { width: 19px; height: 19px; }
+  #bibl-search-widget #bsw-clear {
+    position: absolute; right: 54px; border: none; background: transparent; color: #9AA3AD; cursor: pointer;
+    width: 30px; height: 30px; padding: 0; display: none; border-radius: 50%; align-items: center; justify-content: center;
+  }
+  #bibl-search-widget #bsw-clear svg { width: 15px; height: 15px; display: block; margin: auto; }
+  #bibl-search-widget #bsw-clear:hover { color: #1F2D3D; background: #F4F6F8; }
+  #bibl-search-widget .bsw-scope-row { align-items: flex-start; justify-content: space-between; margin-bottom: 18px; padding-top: 20px; border-top: 1px solid #F4F6F8; }
+  #bibl-search-widget .bsw-scope-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #bibl-search-widget .bsw-scope-col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  #bibl-search-widget .bsw-deep-toggle.is-disabled { opacity: .4; cursor: default; }
+  #bibl-search-widget .bsw-deep-toggle.is-disabled input { cursor: default; }
+  #bibl-search-widget .bsw-scope-label, #bibl-search-widget .bsw-sort-label { font-size: 13px; color: #5A6B7D; white-space: nowrap; }
+  #bibl-search-widget .bsw-scope, #bibl-search-widget .bsw-sort { display: flex; gap: 6px; flex-wrap: wrap; }
+  #bibl-search-widget .bsw-scope-btn, #bibl-search-widget .bsw-sort-btn {
+    font-family: inherit; font-size: 13px; border: 1px solid #CDD6DC; background: #fff; color: #3C4858;
+    border-radius: 999px; padding: 7px 15px; cursor: pointer; transition: all .15s ease;
+  }
+  #bibl-search-widget .bsw-sort-btn { padding: 5px 13px; font-size: 12px; }
+  #bibl-search-widget .bsw-scope-btn:hover, #bibl-search-widget .bsw-sort-btn:hover { border-color: #9AA3AD; }
+  #bibl-search-widget .bsw-scope-btn.is-active, #bibl-search-widget .bsw-sort-btn.is-active {
+    background: #DFEBF5; border-color: #3D85C5; color: #1F2D3D; font-weight: 700;
+  }
+  #bibl-search-widget .bsw-highlight-toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: #3C4858; cursor: pointer; user-select: none; position: relative; }
+  #bibl-search-widget .bsw-highlight-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #bibl-search-widget .bsw-sw { width: 34px; height: 20px; border-radius: 20px; background: #CDD6DC; position: relative; flex: none; transition: .2s; }
+  #bibl-search-widget .bsw-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  #bibl-search-widget .bsw-highlight-toggle input:checked + .bsw-sw { background: #1F2D3D; }
+  #bibl-search-widget .bsw-highlight-toggle input:checked + .bsw-sw::after { left: 17px; }
+  #bibl-search-widget .bsw-highlight-toggle input:focus-visible + .bsw-sw { outline: 2px solid #9AA3AD; outline-offset: 2px; }
+  #bibl-search-widget .bsw-top-toggle { padding: 0; }
+  #bibl-search-widget .bsw-top-toggle .bsw-top-txt svg { transition: color .15s; } #bibl-search-widget .bsw-top-toggle:has(input:checked) .bsw-top-txt svg { color: #C9910A; }
+  #bibl-search-widget .bsw-top-txt { display: inline-flex; align-items: center; gap: 6px; }
+  #bibl-search-widget .bsw-top-txt svg { width: 18px; height: 18px; }
+  #bibl-search-widget .bsw-status { font-size: 13px; color: #5A6B7D; min-height: 20px; margin-bottom: 8px; }
+  #bibl-search-widget .bsw-status.is-error { color: #9B1B30; }
+  #bibl-search-widget .bsw-sort-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  #bibl-search-widget .bsw-results { display: flex; flex-direction: column; }
+  #bibl-search-widget .bsw-article { padding: 24px 0; border-bottom: 1px solid #F4F6F8; }
+  #bibl-search-widget .bsw-article:last-child { border-bottom: none; padding-bottom: 4px; }
+  #bibl-search-widget .bsw-badge-row { margin-bottom: 8px; }
+  #bibl-search-widget .bsw-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  #bibl-search-widget .bsw-badge svg { width: 13px; height: 13px; }
+  #bibl-search-widget .bsw-badge-trending { background: #DFEBF5; color: #1F2D3D; }
+  #bibl-search-widget .bsw-badge-top { background: #F3ECFA; color: #6B3FA0; }
+  #bibl-search-widget .bsw-article-title { color: #1F2D3D; font-weight: 700; text-decoration: none; font-size: 18px; line-height: 1.5; background-image: linear-gradient(#CDD6DC,#CDD6DC); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: .15s; }
+  #bibl-search-widget .bsw-article-title:hover { color: #3D85C5; background-image: linear-gradient(#3D85C5,#3D85C5); }
+  #bibl-search-widget .bsw-article-title svg { width: 18px; height: 18px; vertical-align: -3px; margin-left: 6px; color: #E3A008; }
+  #bibl-search-widget .bsw-authors { display: block; font-size: 13px; color: #5A6B7D; margin-top: 8px; line-height: 1.6; }
+  #bibl-search-widget .bsw-summary { display: block; font-weight: 300; font-size: 15px; color: #3C4858; margin-top: 10px; line-height: 1.75; }
+  #bibl-search-widget .bsw-meta { display: flex; gap: 10px; align-items: baseline; font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  #bibl-search-widget .bsw-journal { color: #1F2D3D; font-style: italic; }
+  #bibl-search-widget .bsw-date { color: #9AA3AD; }
+  #bibl-search-widget .bsw-date:not(:first-child)::before { content: '·'; margin-right: 10px; }
+  #bibl-search-widget .bsw-empty { text-align: center !important; color: #9AA3AD; font-size: 15px; padding: 30px 10px; }
+  #bibl-search-widget .bsw-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #CDD6DC; border-top-color: #1F2D3D; border-radius: 50%; animation: bsw-spin .7s linear infinite; vertical-align: middle; margin-right: 8px; }
+  @keyframes bsw-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 560px) {
+    #bibl-search-widget .bsw-card { padding: 4px 6px; }
+    #bibl-search-widget .bsw-row-top { flex-direction: column; }
+    #bibl-search-widget .bsw-field, #bibl-search-widget .bsw-field-grow { flex: 1 1 auto; }
+    #bibl-search-widget .bsw-scope-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+</style>
+
+<script>
+(function () {
+  var API_BASE = "https://api.bibl.fr/rpc/web_search_entries";
+  var MAX_RESULTS = 20; // doit rester synchro avec le LIMIT de web_search_entries.sql
+  var FR_MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var MEDAL_SVG = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M214,96A86,86,0,1,0,74,162.87V240a6,6,0,0,0,2.85,5.1A5.93,5.93,0,0,0,80,246a6,6,0,0,0,2.68-.63L128,222.71l45.33,22.66A6,6,0,0,0,182,240V162.87A85.87,85.87,0,0,0,214,96ZM54,96a74,74,0,1,1,74,74A74.09,74.09,0,0,1,54,96ZM170,230.29l-39.33-19.66a6,6,0,0,0-5.36,0L86,230.29V171a85.75,85.75,0,0,0,84,0ZM128,150A54,54,0,1,0,74,96,54.06,54.06,0,0,0,128,150Zm0-96A42,42,0,1,1,86,96,42,42,0,0,1,128,54Z"/></svg>';
+  var FIRE_SVG = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M181.92,153A55.58,55.58,0,0,1,137,197.92a7,7,0,0,1-1,.08,6,6,0,0,1-1-11.92c17.38-2.92,32.13-17.68,35.08-35.08a6,6,0,1,1,11.84,2ZM214,144a86,86,0,0,1-172,0c0-27.47,10.85-55.61,32.25-83.64a6,6,0,0,1,9-.67l26.34,25.56,23.09-63.31a6,6,0,0,1,9.47-2.56C163.72,37.33,214,85.4,214,144Zm-12,0c0-48.4-38.65-89.84-61.07-109.8L117.64,98.06a6,6,0,0,1-9.82,2.25l-28-27.22C62.67,97.13,54,121,54,144a74,74,0,0,0,148,0Z"/></svg>';
+
+  var els = {
+    specialty: document.getElementById("bsw-specialty"),
+    query: document.getElementById("bsw-query"),
+    clear: document.getElementById("bsw-clear"),
+    searchBtn: document.getElementById("bsw-search-btn"),
+    highlighted: document.getElementById("bsw-highlighted"),
+    deep: document.getElementById("bsw-deep"),
+    deepLabel: document.getElementById("bsw-deep-label"),
+    scopeBtns: document.querySelectorAll("#bibl-search-widget .bsw-scope-btn"),
+    status: document.getElementById("bsw-status"),
+    results: document.getElementById("bsw-results"),
+    sortRow: document.getElementById("bsw-sort-row"),
+    sortBtns: document.querySelectorAll("#bibl-search-widget .bsw-sort-btn")
+  };
+
+  var state = { specialty: "", scope: "all", query: "", highlightedOnly: false, includeAbstract: false, results: [], sortMode: "relevance" };
+  var currentController = null;
+
+  function sortedResults() {
+    var rows = state.results.slice();
+    if (state.sortMode === "date") {
+      rows.sort(function (a, b) {
+        var ad = (a.scheduled_at || "") + (a.published_at || "");
+        var bd = (b.scheduled_at || "") + (b.published_at || "");
+        return bd.localeCompare(ad);
+      });
+    }
+    return rows;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function shortenAuthors(authors) {
+    if (!authors) return "";
+    var parts = authors.split(",").map(function (a) { return a.trim(); }).filter(Boolean);
+    if (parts.length <= 3) return parts.join(", ");
+    return parts.slice(0, 3).join(", ") + " et al.";
+  }
+
+  function formatDateFr(isoDate) {
+    if (!isoDate) return "";
+    var parts = isoDate.split("-");
+    if (parts.length !== 3) return isoDate;
+    var y = parts[0], m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    if (!m || !FR_MONTHS[m - 1]) return isoDate;
+    return d + " " + FR_MONTHS[m - 1] + " " + y;
+  }
+
+  function renderResults(rows) {
+    if (!rows.length) {
+      els.results.innerHTML = '<div class="bsw-empty">Aucun article trouvé.</div>';
+      return;
+    }
+    var html = rows.map(function (a) {
+      var medal = a.is_highlighted ? MEDAL_SVG : "";
+      var summary = a.summary_fr || a.summary || "";
+      var authors = shortenAuthors(a.authors);
+      var journal = a.journal || "";
+      var date = formatDateFr(a.published_at);
+      var link = a.link || "#";
+      var meta = [];
+      if (journal) meta.push('<span class="bsw-journal">' + escapeHtml(journal) + '</span>');
+      if (date) meta.push('<span class="bsw-date">' + escapeHtml(date) + '</span>');
+      var trendBadge = "";
+      if (a.is_top_trending) {
+        trendBadge = '<span class="bsw-badge bsw-badge-top">' + FIRE_SVG + 'Article très populaire</span>';
+      } else if (a.is_trending) {
+        trendBadge = '<span class="bsw-badge bsw-badge-trending">Article populaire</span>';
+      }
+      return (
+        '<div class="bsw-article">' +
+          (trendBadge ? '<div class="bsw-badge-row">' + trendBadge + '</div>' : '') +
+          '<a class="bsw-article-title" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' +
+            escapeHtml(a.title) + medal +
+          '</a>' +
+          (authors ? '<span class="bsw-authors">' + escapeHtml(authors) + '</span>' : '') +
+          (summary ? '<span class="bsw-summary">' + escapeHtml(summary) + '</span>' : '') +
+          (meta.length ? '<div class="bsw-meta">' + meta.join('') + '</div>' : '') +
+        '</div>'
+      );
+    }).join("");
+    els.results.innerHTML = html;
+  }
+
+  function setStatus(text, isError) {
+    els.status.textContent = text || "";
+    els.status.classList.toggle("is-error", !!isError);
+  }
+
+  var MIN_QUERY_LENGTH = 3;
+
+  function hasActiveSearch() {
+    return state.query.trim().length >= MIN_QUERY_LENGTH;
+  }
+
+  function runSearch() {
+    var q = state.query.trim();
+
+    if (q.length > 0 && q.length < MIN_QUERY_LENGTH) {
+      if (currentController) currentController.abort();
+      els.results.innerHTML = "";
+      els.sortRow.style.display = "none";
+      setStatus("Tape au moins " + MIN_QUERY_LENGTH + " caractères pour lancer la recherche.");
+      return;
+    }
+
+    if (!hasActiveSearch()) {
+      if (currentController) currentController.abort();
+      els.results.innerHTML = "";
+      els.sortRow.style.display = "none";
+      setStatus("");
+      return;
+    }
+
+    if (!state.specialty) {
+      els.results.innerHTML = "";
+      els.sortRow.style.display = "none";
+      setStatus("Choisis une spécialité pour lancer la recherche.", true);
+      return;
+    }
+
+    if (currentController) currentController.abort();
+    currentController = new AbortController();
+
+    setStatus("");
+    els.sortRow.style.display = "none";
+    els.results.innerHTML = '<div class="bsw-empty"><span class="bsw-spinner"></span>Recherche en cours…</div>';
+
+    var url = API_BASE +
+      "?p_specialty=" + encodeURIComponent(state.specialty) +
+      "&p_scope=" + encodeURIComponent(state.scope) +
+      "&p_query=" + encodeURIComponent(state.query) +
+      "&p_highlighted_only=" + (state.highlightedOnly ? "true" : "false") +
+      "&p_include_abstract=" + (state.includeAbstract ? "true" : "false");
+
+    fetch(url, { signal: currentController.signal, headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        var label = rows.length + " résultat" + (rows.length > 1 ? "s" : "");
+        if (rows.length >= MAX_RESULTS) {
+          label += " (limité aux " + MAX_RESULTS + " plus pertinents)";
+        }
+        setStatus(label);
+        state.results = rows;
+        state.sortMode = "relevance";
+        els.sortBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-sort") === "relevance");
+        });
+        els.sortRow.style.display = rows.length ? "flex" : "none";
+        renderResults(sortedResults());
+      })
+      .catch(function (err) {
+        if (err.name === "AbortError") return;
+        setStatus("Erreur pendant la recherche, réessaie dans un instant.", true);
+        els.results.innerHTML = "";
+        els.sortRow.style.display = "none";
+      });
+  }
+
+  els.specialty.addEventListener("change", function () {
+    state.specialty = els.specialty.value;
+    runSearch();
+  });
+
+  els.query.addEventListener("input", function () {
+    state.query = els.query.value;
+    els.clear.style.display = state.query ? "flex" : "none";
+    els.searchBtn.disabled = state.query.trim().length < MIN_QUERY_LENGTH;
+  });
+
+  els.query.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      runSearch();
+      els.query.blur();
+    }
+  });
+
+  els.searchBtn.addEventListener("click", function () { runSearch(); });
+
+  els.clear.addEventListener("click", function () {
+    els.query.value = "";
+    state.query = "";
+    els.clear.style.display = "none";
+    els.searchBtn.disabled = true;
+    runSearch();
+  });
+
+  els.highlighted.addEventListener("change", function () {
+    state.highlightedOnly = els.highlighted.checked;
+    runSearch();
+  });
+
+  els.deep.addEventListener("change", function () {
+    state.includeAbstract = els.deep.checked;
+    runSearch();
+  });
+
+  function updateDeepToggle() {
+    var applies = state.scope === "all" || state.scope === "summary";
+    els.deep.disabled = !applies;
+    els.deepLabel.classList.toggle("is-disabled", !applies);
+  }
+
+  els.scopeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      els.scopeBtns.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      state.scope = btn.getAttribute("data-scope");
+      updateDeepToggle();
+      runSearch();
+    });
+  });
+
+  els.sortBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      els.sortBtns.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      state.sortMode = btn.getAttribute("data-sort");
+      renderResults(sortedResults());
+    });
+  });
+})();
+</script>
 </section><footer><div class="fin"><a class="wm" href="./">B<i>i</i>BL.</a><span>Association loi 1901 · La veille biblio hebdo de médecine</span>
 <nav><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a><a href="pages/cookie-policy/">Cookies</a></nav></div></footer>
 
@@ -127,12 +522,5 @@ document.querySelectorAll('[data-single]').forEach(g=>g.querySelectorAll('button
 })));
 
 }
-</script>
-<script>
-/* Ajuste la hauteur de l'iframe de recherche au contenu (message envoyé par le widget). */
-window.addEventListener('message',function(e){
-  if(e.origin!=='https://api.bibl.fr'||!e.data||!e.data.biblSearchHeight)return;
-  document.querySelectorAll('iframe.bsw-frame').forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.biblSearchHeight+'px';});
-});
 </script>
 </body></html>
