@@ -106,7 +106,7 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .upd .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .upd .chip:has(input:focus-visible){outline:2px solid var(--grey);outline-offset:2px}
 .upd .warn{margin:8px 0 26px}
-.warnbox{display:inline-flex;align-items:center;gap:9px;font-size:13px;line-height:1.5;color:#6B4A00;background:#FFF7E3;border:1px solid #F1D489;border-radius:10px;padding:9px 16px;text-align:left}
+.warnbox{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.5;color:var(--muted);text-align:left}
 .warnbox .ic{width:18px;height:18px;flex:none;color:#E3A008;display:block}
 .upd .lead-in b{font-weight:900;letter-spacing:.02em}
 .upd .field{max-width:520px;margin:0 auto}
@@ -114,6 +114,8 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .upd .field button:disabled{opacity:.6;cursor:default}
 .upd .toast{margin-top:14px;font-size:14px;line-height:1.6}
 .upd .toast.ok{color:var(--ink)} .upd .toast.ko{color:#9B1B30}
+.upd.danger .field button{background:#D62828;color:#fff}
+.upd.danger .field button:hover{background:#9B1B30;color:#fff}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .done{text-align:center;padding:30px 0 10px}
 .done p{font-size:17px;color:var(--ink);line-height:1.7;margin:0 0 26px}
