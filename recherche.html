@@ -97,6 +97,9 @@ input:autofill{background-clip:text!important;border-radius:40px}
 html{-webkit-tap-highlight-color:transparent}
 a,button,label,select,input{-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){
+  header.top #mopen{position:fixed;top:10px;left:10px;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .2s}
+  body.scrolled header.top #mopen{box-shadow:0 2px 14px rgba(31,45,61,.14)}
+  header.top .mnav::before{content:'';width:44px;height:44px;flex:none}
   .chips{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;max-width:420px;margin-left:auto;margin-right:auto}
   .chips .chip{justify-content:center;padding:9px 8px!important;font-size:min(14px,3.6vw)!important;gap:6px!important;white-space:nowrap;min-width:0}
   .chips .chip .ic{width:min(18px,4.6vw);height:min(18px,4.6vw);flex:none}
@@ -538,4 +541,5 @@ document.querySelectorAll('[data-single]').forEach(g=>g.querySelectorAll('button
 
 }
 </script>
+<script>(function(){function s(){document.body.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',s,{passive:true});s();})();</script>
 </body></html>
