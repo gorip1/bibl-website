@@ -99,13 +99,16 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .prose p,.prose li{font-size:15px;line-height:1.85;color:var(--slate);font-weight:300}
 .prose a{color:var(--blue)}
 .prose ul{padding-left:20px}
-.upd{text-align:center}
+.upd{text-align:center;margin-left:auto;margin-right:auto}
 .upd .lead-in{font-size:18px}
 .upd .chips{margin-bottom:10px}
 .upd .chip{position:relative;user-select:none}
 .upd .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .upd .chip:has(input:focus-visible){outline:2px solid var(--grey);outline-offset:2px}
-.upd .warn{font-size:13px;color:var(--muted);margin:6px 0 26px}
+.upd .warn{margin:8px 0 26px}
+.warnbox{display:inline-flex;align-items:center;gap:9px;font-size:13px;line-height:1.5;color:#6B4A00;background:#FFF7E3;border:1px solid #F1D489;border-radius:10px;padding:9px 16px;text-align:left}
+.warnbox .ic{width:18px;height:18px;flex:none;color:#E3A008;display:block}
+.upd .lead-in b{font-weight:900;letter-spacing:.02em}
 .upd .field{max-width:520px;margin:0 auto}
 .upd .field button{font-family:inherit}
 .upd .field button:disabled{opacity:.6;cursor:default}
@@ -122,6 +125,7 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .code-bar .l{display:flex;align-items:center;gap:12px}
 .code select,.code button{font-family:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:40px;padding:6px 14px;cursor:pointer;letter-spacing:0}
 .code button:hover,.code select:hover{border-color:var(--grey)}
+.code select{appearance:none;-webkit-appearance:none;-moz-appearance:none;padding:6px 34px 6px 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%235a6b7d' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center/12px}
 .code pre{margin:0;padding:18px;overflow-x:auto;background:#fff}
 .code code{font-family:Menlo,Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;color:var(--ink);white-space:pre}
 .code .p{color:#9AA3AD}.code .t{color:#9B1B30}.code .a{color:#6B3FA0}.code .s{color:#2E6B4F}.code .spe{font-weight:700}
@@ -129,8 +133,12 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .prev{padding:18px}.prev-box{max-width:560px;margin:0 auto}
 @media(max-width:600px){.prev{padding:0}.prev-box{max-width:none}.prev-box iframe{border:0!important;border-radius:0!important}}
 @media(max-width:760px){.sp .lede{margin:-10px auto 26px;font-size:14px}.prose h2{font-size:19px}}
+</style><style>
+header.top .ibtn.lupe{position:fixed;top:24px;right:40px;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .2s}
+body.scrolled header.top .ibtn.lupe{box-shadow:0 2px 14px rgba(31,45,61,.14)}
+@media(max-width:760px){header.top .ibtn.lupe{top:10px;right:10px}}
 </style></head><body class="ic-light">
-<header class="top"><nav class="links"><a class="wm home" href="../../">B<i>i</i>BL.</a><a href="../../subs/">Modifier mes abonnements</a><a href="../../#apropos">Qui sommes-nous ?</a><a href="../../widgets/">Intégration &lt;/&gt;</a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="wm" href="../../">B<i>i</i>BL.</a><span style="width:44px"></span></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="../../">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="../../subs/">Modifier mes abonnements</a><a href="../../#apropos">Qui sommes-nous ?</a><a href="../../widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div><section class="white sp"><div class="narrow prose">
+<header class="top"><nav class="links"><a class="wm home" href="../../">B<i>i</i>BL.</a><a href="../../subs/">Modifier mes abonnements</a><a href="../../#apropos">Qui sommes-nous ?</a><a href="../../widgets/">Intégration &lt;/&gt;</a><a class="ibtn lupe" href="../../recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="wm" href="../../">B<i>i</i>BL.</a><span style="width:44px"></span><a class="ibtn lupe" href="../../recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="../../">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="../../subs/">Modifier mes abonnements</a><a href="../../#apropos">Qui sommes-nous ?</a><a href="../../widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div><section class="white sp"><div class="narrow prose">
 <h1 class="sph">Politique sur les cookies</h1>
 <h2>Qu'est-ce qu'un cookie ?</h2>
 <p>Un cookie est un petit fichier enregistré par votre navigateur quand vous visitez un site. Il sert par exemple à mémoriser une préférence ou à mesurer l'audience.</p>
@@ -189,4 +197,5 @@ document.querySelectorAll('[data-single]').forEach(g=>g.querySelectorAll('button
 
 }
 </script>
+<script>(function(){function s(){document.body.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',s,{passive:true});s();})();</script>
 </body></html>
