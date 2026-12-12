@@ -233,7 +233,7 @@ function bibConverge(f){
     f.classList.remove('is-done');f.style.minHeight='';f.reset();
     f.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
     var t=f.querySelector('.toast');if(t)t.textContent='';
-    var i=f.querySelector('input[type=email]');if(i){i.value='';i.focus({preventScroll:true})}
+    var i=f.querySelector('input[type=email]');if(i){i.value='';i.blur()}if(document.activeElement)document.activeElement.blur();
   });
   var ck=d.querySelector('.ck').getBoundingClientRect(),tx=ck.left+ck.width/2-fr.left,ty=ck.top+ck.height/2-fr.top,S=10;
   clones.forEach(function(o,i){var k=o.k,g=getComputedStyle(k),r=o.r,x=r.left-fr.left,y=r.top-fr.top,cx=x+r.width/2,cy=y+r.height/2,dl=i*70;
