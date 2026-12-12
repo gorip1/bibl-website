@@ -125,6 +125,8 @@ form.sub .cdone{position:absolute;inset:0;display:flex;flex-direction:column;ali
 @keyframes cUp{to{opacity:1;transform:none}}
 .cdone .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:cDraw var(--d,.6s) cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--dl,0s)}
 @keyframes cDraw{to{stroke-dashoffset:0}}
+.cdone .again{pointer-events:auto;margin-top:18px;border:0;background:none;padding:6px 4px;font:inherit;font-size:13px;color:var(--grey);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .15s,text-decoration-color .15s}
+.cdone .again:hover{color:var(--ink);text-decoration-color:var(--grey)}
 .mchip{z-index:3;pointer-events:none;overflow:hidden;white-space:nowrap;transition:none!important}
 @media (prefers-reduced-motion:reduce){.cdone *{animation-duration:.01s!important;animation-delay:0s!important}.mchip{display:none}}
 </style></head><body class="ic-light">
@@ -218,14 +220,21 @@ function bibConverge(f){
   var cs=[].slice.call(f.querySelectorAll('.chip.on')),fr=f.getBoundingClientRect(),n=cs.length;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   f.style.minHeight=f.offsetHeight+'px';
-  var MSG=(n>1?'Les numéros de cette semaine arrivent':'Le numéro de cette semaine arrive')+' dans quelques minutes.<br>Ensuite, rendez-vous chaque mardi.';
+  var MSG='Nous t\u2019avons envoyé '+(n>1?'les numéros':'le numéro')+' de cette semaine.<br>Pour la suite, rendez-vous chaque mardi.';
   var clones=RM?[]:cs.map(function(c){var r=c.getBoundingClientRect(),k=c.cloneNode(true);k.removeAttribute('data-chip');k.removeAttribute('id');k.classList.add('mchip');k.setAttribute('aria-hidden','true');
     k.style.cssText+=';position:absolute;margin:0;box-sizing:border-box;left:'+(r.left-fr.left)+'px;top:'+(r.top-fr.top)+'px;width:'+r.width+'px;height:'+r.height+'px';
     f.appendChild(k);return {k:k,r:r,c:c.style.getPropertyValue('--c').trim()}});
   f.classList.add('is-done');
   var d=document.createElement('div');d.className='cdone';d.setAttribute('role','status');
-  d.innerHTML='<div class="ck" style="height:56px"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle class="draw" cx="28" cy="28" r="26" stroke="#1F2D3D" stroke-width="1.5" style="--len:164;--d:.7s;--dl:1.45s;transform:rotate(-90deg);transform-origin:center"/><path class="draw" d="M17 29 L25 37 L40 21" stroke="#1F2D3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--len:40;--d:.4s;--dl:2s"/></svg></div><h3 class="up" style="animation-delay:2.2s">Bienvenue</h3><p class="up" style="animation-delay:2.32s">'+MSG+'</p>';
+  d.innerHTML='<div class="ck" style="height:56px"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle class="draw" cx="28" cy="28" r="26" stroke="#1F2D3D" stroke-width="1.5" style="--len:164;--d:.7s;--dl:1.45s;transform:rotate(-90deg);transform-origin:center"/><path class="draw" d="M17 29 L25 37 L40 21" stroke="#1F2D3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--len:40;--d:.4s;--dl:2s"/></svg></div><h3 class="up" style="animation-delay:1.55s">Bienvenue</h3><p class="up" style="animation-delay:1.67s">'+MSG+'</p><button type="button" class="again up" style="animation-delay:2.2s">← Retour</button>';
   f.appendChild(d);
+  d.querySelector('.again').addEventListener('click',function(){
+    f.querySelectorAll('.cdone,.mchip').forEach(function(x){x.remove()});
+    f.classList.remove('is-done');f.style.minHeight='';f.reset();
+    f.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')});
+    var t=f.querySelector('.toast');if(t)t.textContent='';
+    var i=f.querySelector('input[type=email]');if(i){i.value='';i.focus({preventScroll:true})}
+  });
   var ck=d.querySelector('.ck').getBoundingClientRect(),tx=ck.left+ck.width/2-fr.left,ty=ck.top+ck.height/2-fr.top,S=10;
   clones.forEach(function(o,i){var k=o.k,g=getComputedStyle(k),r=o.r,x=r.left-fr.left,y=r.top-fr.top,cx=x+r.width/2,cy=y+r.height/2,dl=i*70;
     [].forEach.call(k.children,function(ch){ch.animate([{opacity:1},{opacity:0}],{duration:180,delay:dl,fill:'forwards'})});
