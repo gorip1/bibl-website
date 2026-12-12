@@ -121,6 +121,14 @@ h2{font-size:20px;margin-bottom:24px;padding:0 10px}
 .done p{font-size:17px;color:var(--ink);line-height:1.7;margin:0 0 26px}
 .done a.back{display:inline-block;border:1px solid var(--line);border-radius:40px;padding:11px 24px;color:var(--ink);text-decoration:none;font-size:14px;transition:.15s}
 .done a.back:hover{border-color:var(--grey)}
+.okdone .okck .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:okDraw var(--d,.6s) cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+.okdone .okt{font-family:Merriweather,Georgia,serif;font-weight:400;font-size:24px;color:var(--ink);margin:16px 0 8px}
+.okdone p{font-size:15px;color:var(--muted);margin:0 0 26px}
+.okdone .up{opacity:0;transform:translateY(8px);animation:okUp .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes okUp{to{opacity:1;transform:none}}
+.okdone #unsub-extra{text-align:left;margin:0 0 26px}
+@media (prefers-reduced-motion:reduce){.okdone *{animation-duration:.01s!important;animation-delay:0s!important}}
 #unsub-extra{text-align:left;margin-top:20px}
 .code{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 0;background:#fff}
 .code-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--mist);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.08em}
@@ -219,6 +227,20 @@ function brevoSubmit(form, done){
   x.addEventListener('error',function(){done({success:false})});
   x.open('POST',url); x.send(new FormData(form));
 }
+/* Confirmation animée : la coche se trace, puis le titre et le texte apparaissent. */
+function bibDone(els,title,text,extra,after){
+  els=[].concat(els).filter(Boolean);
+  els.forEach(function(e){e.style.transition='opacity .3s ease,transform .3s ease';e.style.opacity=0;e.style.transform='translateY(-6px)'});
+  setTimeout(function(){
+    var d=document.createElement('div');d.className='done okdone';
+    d.innerHTML='<svg class="okck" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle class="draw" cx="30" cy="30" r="28" stroke="#1F2D3D" stroke-width="1.5" style="--len:176;--d:.7s;transform:rotate(-90deg);transform-origin:center"/><path class="draw" d="M18 31 L27 40 L43 22" stroke="#1F2D3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--len:40;--d:.4s;--dl:.55s"/></svg>'
+      +'<h2 class="okt up" style="animation-delay:.9s">'+title+'</h2><p class="up" style="animation-delay:1.02s">'+text+'</p>'+(extra||'')
+      +'<a class="back up" style="animation-delay:1.15s" href="../">Retour à l’accueil</a>';
+    els[0].parentNode.replaceChild(d,els[0]); els.slice(1).forEach(function(e){e.remove()});
+    var r=d.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) d.scrollIntoView({block:'center',behavior:'smooth'});
+    if(after) after(d);
+  },300);
+}
 function brevoError(r,KO){var e=r&&r.errors;if(e){var k=Object.keys(e);if(k.length)return String(e[k[0]]).replace(/&#39;/g,"'")}return (r&&r.message)||KO}
 </script><script>
 (function(){
@@ -237,9 +259,11 @@ function brevoError(r,KO){var e=r&&r.errors;if(e){var k=Object.keys(e);if(k.leng
           if(r.redirect){window.top.location.replace(r.redirect);return}
           /* Brevo peut renvoyer un petit formulaire « raison de la désinscription » :
              on l'affiche et on l'envoie de la même façon. */
-          if(r.unsubReasonForm){box.innerHTML='<div id="unsub-extra">'+r.unsubReasonForm+'</div>';var g=box.querySelector('form');if(g)wire(g);return}
+          if(f.id!=='sib-form'){var t=document.createElement('p');t.className='up';t.style.textAlign='center';t.textContent='Merci pour votre réponse.';f.parentNode.replaceChild(t,f);return}
+          var olds=[f].concat([].slice.call(box.querySelectorAll('.lede')));
+          if(r.unsubReasonForm){bibDone(olds,'C’est noté.','Vous ne recevrez plus aucun e-mail de BiBL.','<div id="unsub-extra">'+r.unsubReasonForm+'</div>',function(d){var g=d.querySelector('#unsub-extra form');if(g)wire(g)});return}
           if(r.successPage){box.innerHTML='<div id="unsub-extra">'+r.successPage+'</div>';return}
-          box.innerHTML='<div class="done"><p>'+(r.message?r.message.replace(/[<>&]/g,''):'Vous êtes bien désinscrit de BiBL.')+'</p><a class="back" href="../">Retour à l\'accueil</a></div>';
+          bibDone(olds,'C’est noté.','Vous ne recevrez plus aucun e-mail de BiBL.');
         } else say(brevoError(r,KO));
       });
     });

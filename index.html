@@ -115,6 +115,18 @@ a,button,label,select,input{-webkit-tap-highlight-color:transparent}
   footer .fin>span{white-space:nowrap;font-size:min(13px,3.2vw)}
   .warnbox{white-space:nowrap;font-size:min(13px,3.25vw)!important}
 }
+</style><style>
+form.sub{position:relative}
+form.sub.is-done>*:not(.cdone):not(.mchip){opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+form.sub .cdone{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.cdone h3{font-family:Merriweather,Georgia,serif;font-weight:400;font-size:22px;color:var(--ink);margin:14px 0 6px}
+.cdone p{font-size:14px;color:var(--muted);margin:0;line-height:1.6;max-width:440px}
+.cdone .up{opacity:0;transform:translateY(8px);animation:cUp .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cUp{to{opacity:1;transform:none}}
+.cdone .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:cDraw var(--d,.6s) cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes cDraw{to{stroke-dashoffset:0}}
+.mchip{z-index:3;pointer-events:none;overflow:hidden;white-space:nowrap;transition:none!important}
+@media (prefers-reduced-motion:reduce){.cdone *{animation-duration:.01s!important;animation-delay:0s!important}.mchip{display:none}}
 </style></head><body class="ic-light">
 <header class="top"><nav class="links"><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a><a class="ibtn lupe" href="recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></nav><div class="mnav"><button class="ibtn" type="button" id="mopen" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></svg></button><a class="ibtn lupe" href="recherche.html" aria-label="Rechercher un article"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></a></div></header><div class="menu" id="menu" aria-hidden="true"><div class="mnav" style="display:flex"><button class="ibtn" type="button" id="mclose" aria-label="Fermer le menu"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></svg></button><a class="wm" href="./">B<i>i</i>BL.</a><span style="width:44px"></span></div><nav><a href="subs/">Modifier mes abonnements</a><a href="#apropos">Qui sommes-nous ?</a><a href="widgets/">Intégration &lt;/&gt;</a></nav><small><a href="mailto:beaucoteam@bibl.fr">Nous contacter</a></small></div>
 <section class="hero"><div class="logo-anim" style="position:relative;aspect-ratio:1660/830;width:100%">
@@ -194,11 +206,41 @@ document.querySelectorAll('[data-single]').forEach(g=>g.querySelectorAll('button
       }));
     }).then(function(rs){
       var bad=rs.filter(function(r){return !(r&&r.success)});
-      if(!bad.length){ say(OK); f.reset(); chips.forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false')}); }
+      if(!bad.length){ bibConverge(f); }
       else { var r=bad[0]; var d=r&&r.errors&&(r.errors.EMAIL||Object.values(r.errors)[0]); say(d||(r&&r.message)||KO,true); }
     }).catch(function(){ say(KO,true); }).then(function(){ btn.disabled=false; btn.textContent="S'abonner"; });
   });
 })();
 </script>
 <script>(function(){function s(){document.body.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',s,{passive:true});s();})();</script>
+<script>
+function bibConverge(f){
+  var cs=[].slice.call(f.querySelectorAll('.chip.on')),fr=f.getBoundingClientRect(),n=cs.length;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  f.style.minHeight=f.offsetHeight+'px';
+  var MSG=(n>1?'Les numéros de cette semaine arrivent':'Le numéro de cette semaine arrive')+' dans quelques minutes.<br>Ensuite, rendez-vous chaque mardi.';
+  var clones=RM?[]:cs.map(function(c){var r=c.getBoundingClientRect(),k=c.cloneNode(true);k.removeAttribute('data-chip');k.removeAttribute('id');k.classList.add('mchip');k.setAttribute('aria-hidden','true');
+    k.style.cssText+=';position:absolute;margin:0;box-sizing:border-box;left:'+(r.left-fr.left)+'px;top:'+(r.top-fr.top)+'px;width:'+r.width+'px;height:'+r.height+'px';
+    f.appendChild(k);return {k:k,r:r,c:c.style.getPropertyValue('--c').trim()}});
+  f.classList.add('is-done');
+  var d=document.createElement('div');d.className='cdone';d.setAttribute('role','status');
+  d.innerHTML='<div class="ck" style="height:56px"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle class="draw" cx="28" cy="28" r="26" stroke="#1F2D3D" stroke-width="1.5" style="--len:164;--d:.7s;--dl:1.45s;transform:rotate(-90deg);transform-origin:center"/><path class="draw" d="M17 29 L25 37 L40 21" stroke="#1F2D3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--len:40;--d:.4s;--dl:2s"/></svg></div><h3 class="up" style="animation-delay:2.2s">Bienvenue</h3><p class="up" style="animation-delay:2.32s">'+MSG+'</p>';
+  f.appendChild(d);
+  var ck=d.querySelector('.ck').getBoundingClientRect(),tx=ck.left+ck.width/2-fr.left,ty=ck.top+ck.height/2-fr.top,S=10;
+  clones.forEach(function(o,i){var k=o.k,g=getComputedStyle(k),r=o.r,x=r.left-fr.left,y=r.top-fr.top,cx=x+r.width/2,cy=y+r.height/2,dl=i*70;
+    [].forEach.call(k.children,function(ch){ch.animate([{opacity:1},{opacity:0}],{duration:180,delay:dl,fill:'forwards'})});
+    k.animate([
+      {left:x+'px',top:y+'px',width:r.width+'px',height:r.height+'px',borderRadius:g.borderRadius,backgroundColor:g.backgroundColor,borderColor:g.borderColor,color:g.color,padding:g.padding},
+      {color:'transparent',offset:.25},
+      {left:(cx-r.width*.3)+'px',top:(cy-r.height*.4)+'px',width:(r.width*.6)+'px',height:(r.height*.8)+'px',borderRadius:'40px',backgroundColor:o.c,borderColor:o.c,color:'transparent',padding:'0px',offset:.45},
+      {left:(cx-S*.65)+'px',top:(cy-S*.65)+'px',width:S*1.3+'px',height:S*1.3+'px',borderRadius:'50%',backgroundColor:o.c,borderColor:o.c,color:'transparent',padding:'0px',offset:.8},
+      {left:(cx-S/2)+'px',top:(cy-S/2)+'px',width:S+'px',height:S+'px',borderRadius:'50%',backgroundColor:o.c,borderColor:o.c,color:'transparent',padding:'0px',borderWidth:'0px'}
+    ],{duration:520,delay:dl,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    var mx=(cx+tx)/2+(cx<tx?-30:30),my=Math.min(cy,ty)-50,t0=600+dl+i*40;
+    k.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate(0,6px) scale(1.25,.8)',offset:.12},{transform:'translate('+(mx-cx)+'px,'+(my-cy)+'px) scale(1)',offset:.55},{transform:'translate('+(tx-cx)+'px,'+(ty-cy)+'px) scale(.5)'}],{duration:850,delay:t0,easing:'cubic-bezier(.5,0,.35,1)',fill:'forwards'});
+    k.animate([{opacity:1},{opacity:0}],{duration:160,delay:t0+760,fill:'forwards'});
+  });
+  if(clones.length) setTimeout(function(){d.querySelector('.ck').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})},1500+clones.length*110);
+}
+</script>
 </body></html>
